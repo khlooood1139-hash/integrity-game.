@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميزان النزاهة | معرض مكافحة الفساد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --primary: #1b5e4b;
+      --primary-hover: #144738;
+      --accent: #e8f3ef;
+      --text-main: #1f2937;
+      --text-muted: #5b6675;
+      --border: #e2e8f0;
+      --good: #15803d;
+      --bad: #b91c1c;
+      --warn: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      padding: 24px 20px;
+      transition: all 0.3s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e5ebe8;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 25%;
+      transition: width 0.35s ease;
+    }
+
+    .scenario-box {
+      background: #fbfdfc;
+      border: 1px solid #e6eeea;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .scenario-text {
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.5;
+    }
+
+    .option-btn:hover, .option-btn:active {
+      border-color: var(--primary);
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .feedback-card {
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      background: #f9fbfa;
+    }
+
+    .feedback-status {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .status-good { color: var(--good); }
+    .status-bad { color: var(--bad); }
+    .status-warn { color: var(--warn); }
+
+    .impact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #eef2f0;
+      color: var(--text-main);
+    }
+
+    .result-score-box {
+      text-align: center;
+      background: var(--accent);
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+    }
+
+    .score-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .rank-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- شاشة البداية -->
+    <section id="start-screen">
+      <span class="badge">معرض مكافحة الفساد</span>
+      <h1>ميزان النزاهة</h1>
+      <p>
+        أنت الآن في موقع اتخاذ القرار. ستواجه <strong>4 مواقف واقعية</strong> تتطلب منك حماية المال العام، تطبيق العدالة، والحفاظ على الشفافية.
+      </p>
+      <div class="scenario-box">
+        <p class="scenario-text" style="font-size: 0.92rem; color: var(--text-muted);">
+          ⏱️ مدة التجربة: دقيقة واحدة فقط.<br>
+          🎯 هدفك: إنهاء المهام بأعلى نسبة نزاهة وكفاءة.
+        </p>
+      </div>
+      <button class="primary-btn" onclick="startGame()">ابدأ التحدي الآن</button>
+    </section>
+
+    <!-- شاشة اللعب -->
+    <section id="game-screen" class="hidden">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-label">النزاهة</span>
+          <span class="stat-value" id="stat-integrity">100%</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">المال العام</span>
+          <span class="stat-value" id="stat-budget">100%</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">ثقة المجتمع</span>
+          <span class="stat-value" id="stat-trust">100%</span>
+        </div>
+      </div>
+
+      <div class="progress-header">
+        <span id="round-label">الموقف 1 من 4</span>
+        <span id="round-topic">الشفافية</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="scenario-box">
+        <h2 id="scenario-title"></h2>
+        <p class="scenario-text" id="scenario-desc"></p>
+      </div>
+
+      <div class="options" id="options-container"></div>
+    </section>
+
+    <!-- شاشة أثر القرار -->
+    <section id="feedback-screen" class="hidden">
+      <span class="badge">نتيجة قرارك</span>
+      <div class="feedback-card">
+        <div class="feedback-status" id="feedback-status"></div>
+        <p id="feedback-text" style="margin-bottom: 0; color: var(--text-main);"></p>
+        <div class="impact-pills" id="impact-pills"></div>
+      </div>
+      <button class="primary-btn" id="next-btn" onclick="nextRound()">الموقف التالي</button>
+    </section>
+
+    <!-- شاشة النتيجة النهائية -->
+    <section id="result-screen" class="hidden">
+      <span class="badge">بطاقة التقييم النهائي</span>
+      <div class="result-score-box">
+        <div style="font-size: 0.9rem; color: var(--text-muted);">مؤشر النزاهة العام</div>
+        <div class="score-number" id="final-score">100%</div>
+        <div class="rank-title" id="final-rank">حارس النزاهة</div>
+      </div>
+      <p id="final-summary" style="text-align: center;"></p>
+      <button class="primary-btn" onclick="startGame()">إعادة التجربة</button>
+    </section>
+  </main>
+
+  <footer>
+    إعداد وتطوير: خلود سعود الثبيتي
+  </footer>
+
+  <script>
+    const scenarios = [
+      {
+        topic: "تضارب المصالح",
+        title: "تقييم العروض المقدمة",
+        desc: "أنت عضو في لجنة لاختيار أفضل عرض لتنفيذ مشروع، واكتشفت أن أحد المتقدمين قريبٌ لك من الدرجة الأولى.",
+        options: [
+          {
+            text: "أفصح رسمياً للجنة عن صلة القرابة وأنسحب من تقييم هذا الملف.",
+            status: "قرار نزيه ومسؤول",
+            type: "good",
+            feedback: "الإفصاح عن تضارب المصالح والانسحاب من القرار يحمي العدالة ويمنع الشبهات تماماً.",
+            integrity: 5, budget: 0, trust: 5
+          },
+          {
+            text: "أستمر في التقييم بصمت وأحاول أن أكون محايداً قدر الإمكان.",
+            status: "تجاوز لمعايير الشفافية",
+            type: "warn",
+            feedback: "حتى مع حسن النية، عدم الإفصاح عن تضارب المصالح يطعن في نزاهة الإجراء أمام الجميع.",
+            integrity: -15, budget: 0, trust: -15
+          },
+          {
+            text: "أمنحه درجات إضافية سراً لمساعدته في الفوز بالمشروع.",
+            status: "فساد إداري ومحاباة",
+            type: "bad",
+            feedback: "استغلال الصلاحيات لمحاباة الأقارب يضر بالمال العام ويحرم أصحاب الكفاءة من حقهم.",
+            integrity: -35, budget: -20, trust: -30
+          }
+        ]
+      },
+      {
+        topic: "حماية المال العام",
+        title: "فائض ميزانية النشاط",
+        desc: "انتهى تنفيذ أحد البرامج وبقي جزء من الميزانية المعتمدة، واقترح زميلك شراء أجهزة إضافية للاستخدام الشخصي بحجة أن المبلغ معتمد أصلاً.",
+        options: [
+          {
+            text: "أرفض الفكرة وأعيد المبلغ المتبقي رسمياً إلى الخزينة حسب النظام.",
+            status: "حماية للمال العام",
+            type: "good",
+            feedback: "المال العام أمانة؛ إعادة الفائض تضمن توجيهه لمشاريع وأولويات تخدم المجتمع.",
+            integrity: 5, budget: 10, trust: 5
+          },
+          {
+            text: "أوافق على الشراء طالما أن الفواتير ستُغطى ضمن بند الميزانية.",
+            status: "هدر وتجاوز مالي",
+            type: "bad",
+            feedback: "صرف المال العام في غير الغرض المخصص له يُعد هدراً مالياً ومخالفة صريحة للأنظمة.",
+            integrity: -30, budget: -30, trust: -20
+          }
+        ]
+      },
+      {
+        topic: "الهدايا والامتيازات",
+        title: "هدية من جهة متعاقدة",
+        desc: "أرسلت لك شركة متعاقدة مع جهتك هدية ثمينة بمناسبة نجاح الفعالية، ولدى الشركة ملف تجديد عقد قيد المراجعة لديك.",
+        options: [
+          {
+            text: "أعتذر عن قبول الهدية وأعيدها وفق سياسة منع قبول الهدايا.",
+            status: "استقلالية ونزاهة",
+            type: "good",
+            feedback: "رفض الهدايا المرتبطة بالعمل يحافظ على استقلالية قرارك ويمنع أي تأثير غير مشروع.",
+            integrity: 5, budget: 0, trust: 5
+          },
+          {
+            text: "أقبلها باعتبارها مجرد تقدير شخصي ولن تؤثر على قراري.",
+            status: "مدخل للفساد",
+            type: "bad",
+            feedback: "قبول الهدايا من أصحاب المصالح يخلق التزاماً نفسياً ويُعدّ صورة من صور الرشوة المقنّعة.",
+            integrity: -30, budget: -10, trust: -25
+          }
+        ]
+      },
+      {
+        topic: "المساءلة والتبليغ",
+        title: "اكتشاف تلاعب في البيانات",
+        desc: "لاحظت أثناء مراجعة السجلات تعديلاً غير مبرر في أرقام الحضور والمصروفات لإظهار نجاح وهمي.",
+        options: [
+          {
+            text: "أوثّق الملاحظة بالأدلة وأرفع بلاغاً رسمياً عبر القنوات الرقابية المختصة.",
+            status: "شجاعة ومسؤولية",
+            type: "good",
+            feedback: "الإبلاغ المسؤول عن المخالفات ركيزة أساسية في مكافحة الفساد وتصحيح المسار.",
+            integrity: 10, budget: 5, trust: 10
+          },
+          {
+            text: "أتجاهل الأمر حتى لا أدخل في مشاكل أو خلافات مع الزملاء.",
+            status: "صمت يضاعف الضرر",
+            type: "warn",
+            feedback: "السكوت عن التجاوزات يسمح باستمرار الفساد وتضخم الخسائر مع الوقت.",
+            integrity: -20, budget: -15, trust: -20
+          }
+        ]
+      }
+    ];
+
+    let currentRound = 0;
+    let stats = { integrity: 100, budget: 100, trust: 100 };
+
+    function clamp(val) {
+      return Math.max(0, Math.min(100, val));
+    }
+
+    function updateStatsUI() {
+      document.getElementById('stat-integrity').textContent = stats.integrity + '%';
+      document.getElementById('stat-budget').textContent = stats.budget + '%';
+      document.getElementById('stat-trust').textContent = stats.trust + '%';
+    }
+
+    function showScreen(screenId) {
+      ['start-screen', 'game-screen', 'feedback-screen', 'result-screen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    function startGame() {
+      currentRound = 0;
+      stats = { integrity: 100, budget: 100, trust: 100 };
+      updateStatsUI();
+      loadRound();
+      showScreen('game-screen');
+    }
+
+    function loadRound() {
+      const data = scenarios[currentRound];
+      document.getElementById('round-label').textContent = `الموقف ${currentRound + 1} من ${scenarios.length}`;
+      document.getElementById('round-topic').textContent = data.topic;
+      document.getElementById('progress-fill').style.width = `${((currentRound + 1) / scenarios.length) * 100}%`;
+      document.getElementById('scenario-title').textContent = data.title;
+      document.getElementById('scenario-desc').textContent = data.desc;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      data.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(opt);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function formatDelta(label, delta) {
+      if (delta === 0) return null;
+      const sign = delta > 0 ? '+' : '';
+      return `${label} ${sign}${delta}%`;
+    }
+
+    function selectOption(opt) {
+      stats.integrity = clamp(stats.integrity + opt.integrity);
+      stats.budget = clamp(stats.budget + opt.budget);
+      stats.trust = clamp(stats.trust + opt.trust);
+      updateStatsUI();
+
+      const statusEl = document.getElementById('feedback-status');
+      statusEl.textContent = opt.status;
+      statusEl.className = 'feedback-status ' + (
+        opt.type === 'good' ? 'status-good' :
+        opt.type === 'bad' ? 'status-bad' : 'status-warn'
+      );
+
+      document.getElementById('feedback-text').textContent = opt.feedback;
+
+      const pillsContainer = document.getElementById('impact-pills');
+      pillsContainer.innerHTML = '';
+      [
+        formatDelta('النزاهة', opt.integrity),
+        formatDelta('المال العام', opt.budget),
+        formatDelta('ثقة المجتمع', opt.trust)
+      ].filter(Boolean).forEach(text => {
+        const span = document.createElement('span');
+        span.className = 'pill';
+        span.textContent = text;
+        pillsContainer.appendChild(span);
+      });
+
+      document.getElementById('next-btn').textContent =
+        currentRound + 1 < scenarios.length ? 'الموقف التالي' : 'عرض النتيجة النهائية';
+
+      showScreen('feedback-screen');
+    }
+
+    function nextRound() {
+      currentRound++;
+      if (currentRound < scenarios.length) {
+        loadRound();
+        showScreen('game-screen');
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const avg = Math.round((stats.integrity + stats.budget + stats.trust) / 3);
+      document.getElementById('final-score').textContent = avg + '%';
+
+      let rank = '';
+      let summary = '';
+
+      if (avg >= 90) {
+        rank = 'حارس النزاهة والشفافية';
+        summary = 'أداء استثنائي! قراراتك أثبتت أن الالتزام بالأنظمة وحماية المال العام هما أساس الثقة والنجاح المؤسسي.';
+      } else if (avg >= 65) {
+        rank = 'مسار متوازن يحتاج حذراً أكبر';
+        summary = 'لديك وعي جيد بأهمية النزاهة، لكن بعض المواقف تتطلب حزماً وإفصاحاً أوضح لمنع أي شبهة فساد.';
+      } else {
+        rank = 'مؤشر خطر مرتفع';
+        summary = 'التساهل في تضارب المصالح أو الهدر المالي يضعف الثقة ويفتح أبواب الفساد. جرب اللعب مرة أخرى لاختبار قرارات أكثر صرامة.';
+      }
+
+      document.getElementById('final-rank').textContent = rank;
+      document.getElementById('final-summary').textContent = summary;
+      showScreen('result-screen');
+    }
+  </script>
+</body>
+</html>
